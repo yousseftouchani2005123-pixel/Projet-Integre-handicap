@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.univ.gestiondemandes.controller.EtudiantAccueilController">
+
+    <VBox spacing="24.0">
+        <padding>
+            <Insets top="32.0" right="32.0" bottom="32.0" left="32.0"/>
+        </padding>
+
+        <VBox spacing="6.0">
+            <Label fx:id="welcomeLabel" styleClass="h1" text="Bienvenue"/>
+            <Label styleClass="caption" text="Voici un apercu de vos demandes"/>
+        </VBox>
+
+        <HBox spacing="16.0">
+            <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                <StackPane styleClass="kpi-icon, blue">
+                    <FontIcon iconLiteral="mdi2f-file-document-outline"/>
+                </StackPane>
+                <VBox spacing="2.0">
+                    <Label fx:id="kpiTotal" styleClass="kpi-value" text="0"/>
+                    <Label styleClass="kpi-label" text="Total de mes demandes"/>
+                </VBox>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                <StackPane styleClass="kpi-icon, orange">
+                    <FontIcon iconLiteral="mdi2c-clock-outline"/>
+                </StackPane>
+                <VBox spacing="2.0">
+                    <Label fx:id="kpiEnCours" styleClass="kpi-value" text="0"/>
+                    <Label styleClass="kpi-label" text="Demandes en cours"/>
+                </VBox>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                <StackPane styleClass="kpi-icon, green">
+                    <FontIcon iconLiteral="mdi2c-check-circle-outline"/>
+                </StackPane>
+                <VBox spacing="2.0">
+                    <Label fx:id="kpiAcceptees" styleClass="kpi-value" text="0"/>
+                    <Label styleClass="kpi-label" text="Demandes acceptees"/>
+                </VBox>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                <StackPane styleClass="kpi-icon, red">
+                    <FontIcon iconLiteral="mdi2c-close-circle-outline"/>
+                </StackPane>
+                <VBox spacing="2.0">
+                    <Label fx:id="kpiRefusees" styleClass="kpi-value" text="0"/>
+                    <Label styleClass="kpi-label" text="Demandes refusees"/>
+                </VBox>
+            </HBox>
+        </HBox>
+
+        <VBox spacing="12.0" styleClass="card">
+            <Label styleClass="h3" text="Mes dernieres demandes"/>
+            <TableView fx:id="recentTable" prefHeight="280">
+                <columns>
+                    <TableColumn fx:id="colId"     text="N°"           prefWidth="80">
+                        <cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="colType"   text="Type"         prefWidth="220">
+                        <cellValueFactory><PropertyValueFactory property="type"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="colDate"   text="Date"         prefWidth="140">
+                        <cellValueFactory><PropertyValueFactory property="dateCreation"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="colStatut" text="Statut"       prefWidth="140">
+                        <cellValueFactory><PropertyValueFactory property="statut"/></cellValueFactory>
+                    </TableColumn>
+                </columns>
+                <placeholder>
+                    <Label text="Aucune demande pour le moment." styleClass="muted"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </VBox>
+</ScrollPane>
+

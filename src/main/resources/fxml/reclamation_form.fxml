@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="560.0" spacing="20.0" styleClass="card-elevated"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.univ.gestiondemandes.controller.ReclamationFormController">
+    <padding>
+        <Insets top="32.0" right="32.0" bottom="32.0" left="32.0"/>
+    </padding>
+
+    <Label fx:id="titleLabel" styleClass="h2" text="Nouvelle reclamation"/>
+
+    <VBox spacing="6.0">
+        <Label styleClass="field-label" text="Sujet *"/>
+        <TextField fx:id="sujetField" promptText="Ex. Acces amphi A bloque"/>
+    </VBox>
+
+    <VBox spacing="6.0">
+        <Label styleClass="field-label" text="Contenu *"/>
+        <TextArea fx:id="contenuArea" prefRowCount="6" wrapText="true"
+                  promptText="Decrivez le probleme (au moins 10 caracteres)..."/>
+    </VBox>
+
+    <Label fx:id="errorLabel" managed="false" styleClass="alert-error" visible="false" wrapText="true"/>
+
+    <HBox alignment="CENTER_RIGHT" spacing="12.0">
+        <Button onAction="#handleCancel" styleClass="btn-ghost" text="Annuler"/>
+        <Button fx:id="submitBtn" defaultButton="true" onAction="#handleSubmit"
+                styleClass="btn-primary" text="Soumettre"/>
+    </HBox>
+</VBox>
+

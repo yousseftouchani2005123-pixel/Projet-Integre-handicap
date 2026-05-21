@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.univ.gestiondemandes.controller.ArchivageController">
+    <padding>
+        <Insets top="32.0" right="32.0" bottom="32.0" left="32.0"/>
+    </padding>
+
+    <Label styleClass="h1" text="Historique des demandes"/>
+
+    <VBox spacing="12.0" styleClass="card">
+
+        <HBox spacing="12.0" alignment="CENTER_LEFT">
+            <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="search-bar" HBox.hgrow="ALWAYS">
+                <FontIcon iconLiteral="mdi2m-magnify" iconColor="#94A3B8"/>
+                <TextField fx:id="searchField"
+                           promptText="Nom ou N° etudiant..."
+                           HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="6.0">
+                <FontIcon iconLiteral="mdi2c-calendar-outline" iconColor="#94A3B8"/>
+                <DatePicker fx:id="filterFrom" prefWidth="160.0" promptText="Date debut"/>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="6.0">
+                <FontIcon iconLiteral="mdi2c-calendar-outline" iconColor="#94A3B8"/>
+                <DatePicker fx:id="filterTo" prefWidth="160.0" promptText="Date fin"/>
+            </HBox>
+
+            <Button onAction="#handleExport" styleClass="btn-primary" text="Exporter">
+                <graphic><FontIcon iconLiteral="mdi2d-download"/></graphic>
+            </Button>
+        </HBox>
+
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <ComboBox fx:id="filterType"   prefWidth="220.0" promptText="Tous les types"/>
+            <ComboBox fx:id="filterStatut" prefWidth="220.0" promptText="Tous les statuts"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="countLabel" styleClass="muted"/>
+            <Button onAction="#handleReset" styleClass="btn-ghost" text="Reinitialiser">
+                <graphic><FontIcon iconLiteral="mdi2c-close-circle-outline"/></graphic>
+            </Button>
+            <Button onAction="#handleRefresh" styleClass="btn-secondary" text="Actualiser">
+                <graphic><FontIcon iconLiteral="mdi2r-refresh"/></graphic>
+            </Button>
+        </HBox>
+    </VBox>
+
+    <TableView fx:id="historiqueTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colNumEtudiant" prefWidth="100.0" text="N° etudiant"/>
+            <TableColumn fx:id="colNom"         prefWidth="120.0" text="Nom"/>
+            <TableColumn fx:id="colType"        prefWidth="160.0" text="Type"/>
+            <TableColumn fx:id="colDateDemande" prefWidth="120.0" text="Date demande"/>
+            <TableColumn fx:id="colDateModif"   prefWidth="140.0" text="Derniere modification"/>
+            <TableColumn fx:id="colStatut"      prefWidth="100.0" text="Statut"/>
+            <TableColumn fx:id="colAction"      prefWidth="240.0" text="Action effectuee"/>
+            <TableColumn fx:id="colActions"     prefWidth="140.0" text="Actions"/>
+        </columns>
+        <placeholder>
+            <Label text="Aucune demande ne correspond aux filtres."/>
+        </placeholder>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+</VBox>
+

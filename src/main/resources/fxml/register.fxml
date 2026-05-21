@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<StackPane prefHeight="760.0" prefWidth="560.0" styleClass="login-bg"
+           xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.univ.gestiondemandes.controller.RegisterController">
+    <padding>
+        <Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/>
+    </padding>
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                styleClass="login-scroll">
+        <VBox alignment="TOP_CENTER" maxWidth="-Infinity" spacing="14.0" styleClass="login-card">
+            <padding>
+                <Insets top="28.0" right="28.0" bottom="28.0" left="28.0"/>
+            </padding>
+
+            <StackPane styleClass="login-icon-wrap">
+                <FontIcon iconLiteral="mdi2a-account-plus"/>
+            </StackPane>
+
+            <VBox alignment="CENTER" spacing="4.0">
+                <Label styleClass="login-title" text="Creer un compte etudiant"/>
+                <Label styleClass="login-subtitle"
+                       text="Seuls les emails @uir.ac.ma sont acceptes."
+                       wrapText="true" alignment="CENTER" textAlignment="CENTER" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="field-label" text="Nom complet"/>
+                <TextField fx:id="nomField" promptText="Prenom Nom" styleClass="text-field"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="field-label" text="Email UIR"/>
+                <TextField fx:id="emailField" promptText="prenom.nom@uir.ac.ma" styleClass="text-field"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="field-label" text="Identifiant (login)"/>
+                <TextField fx:id="loginField" promptText="ex. y.alami" styleClass="text-field"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="field-label" text="Numero etudiant"/>
+                <TextField fx:id="numEtudiantField" promptText="E + 7 chiffres (ex : E2024001)" styleClass="text-field"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="field-label" text="Type de handicap"/>
+                <ComboBox fx:id="typeHandicapCombo" maxWidth="Infinity"
+                          promptText="Selectionnez..." styleClass="combo-box"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="field-label" text="Mot de passe"/>
+                <PasswordField fx:id="passwordField"
+                               promptText="Min 8 caracteres, 1 majuscule, 1 chiffre"
+                               styleClass="password-field"/>
+            </VBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="field-label" text="Confirmation du mot de passe"/>
+                <PasswordField fx:id="passwordConfirmField"
+                               promptText="••••••••"
+                               styleClass="password-field"/>
+            </VBox>
+
+            <Label fx:id="errorLabel" managed="false" styleClass="alert-error"
+                   visible="false" wrapText="true"/>
+            <Label fx:id="successLabel" managed="false" styleClass="alert-success"
+                   visible="false" wrapText="true"/>
+
+            <Button fx:id="registerButton" defaultButton="true" maxWidth="Infinity"
+                    onAction="#handleRegister" styleClass="btn-primary" text="Creer mon compte"/>
+
+            <HBox alignment="CENTER" spacing="6.0">
+                <Label styleClass="caption" text="Deja inscrit ?"/>
+                <Hyperlink fx:id="loginLink" onAction="#handleBackToLogin"
+                           styleClass="btn-link" text="Retour a la connexion"/>
+            </HBox>
+
+        </VBox>
+    </ScrollPane>
+</StackPane>
+

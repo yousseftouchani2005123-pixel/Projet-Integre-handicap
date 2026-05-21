@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.univ.gestiondemandes.controller.TableauBordController">
+
+    <VBox spacing="24.0">
+        <padding>
+            <Insets top="32.0" right="32.0" bottom="32.0" left="32.0"/>
+        </padding>
+
+        <VBox spacing="4.0">
+            <Label styleClass="h1" text="Tableau de bord"/>
+            <Label styleClass="caption" text="Vue d'ensemble des demandes et reclamations."/>
+        </VBox>
+
+        <HBox spacing="16.0">
+            <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                <StackPane styleClass="kpi-icon, blue">
+                    <FontIcon iconLiteral="mdi2f-file-document-outline"/>
+                </StackPane>
+                <VBox spacing="2.0">
+                    <Label fx:id="kpiTotal" styleClass="kpi-value" text="0"/>
+                    <Label styleClass="kpi-label" text="Total des demandes"/>
+                </VBox>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                <StackPane styleClass="kpi-icon, orange">
+                    <FontIcon iconLiteral="mdi2c-clock-outline"/>
+                </StackPane>
+                <VBox spacing="2.0">
+                    <Label fx:id="kpiEnAttente" styleClass="kpi-value" text="0"/>
+                    <Label styleClass="kpi-label" text="Demandes en cours"/>
+                </VBox>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                <StackPane styleClass="kpi-icon, green">
+                    <FontIcon iconLiteral="mdi2c-check-circle-outline"/>
+                </StackPane>
+                <VBox spacing="2.0">
+                    <Label fx:id="kpiValidees" styleClass="kpi-value" text="0"/>
+                    <Label styleClass="kpi-label" text="Demandes acceptees"/>
+                </VBox>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                <StackPane styleClass="kpi-icon, red">
+                    <FontIcon iconLiteral="mdi2c-close-circle-outline"/>
+                </StackPane>
+                <VBox spacing="2.0">
+                    <Label fx:id="kpiRefusees" styleClass="kpi-value" text="0"/>
+                    <Label styleClass="kpi-label" text="Demandes refusees"/>
+                </VBox>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                <StackPane styleClass="kpi-icon, purple">
+                    <FontIcon iconLiteral="mdi2a-alert-circle-outline"/>
+                </StackPane>
+                <VBox spacing="2.0">
+                    <Label fx:id="kpiReclamations" styleClass="kpi-value" text="0"/>
+                    <Label styleClass="kpi-label" text="Reclamations actives"/>
+                </VBox>
+            </HBox>
+        </HBox>
+
+        <VBox spacing="10.0" styleClass="card">
+            <Label styleClass="h3" text="Filtres"/>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <VBox spacing="4.0">
+                    <Label styleClass="field-label" text="Date debut"/>
+                    <DatePicker fx:id="filterFrom"/>
+                </VBox>
+                <VBox spacing="4.0">
+                    <Label styleClass="field-label" text="Date fin"/>
+                    <DatePicker fx:id="filterTo"/>
+                </VBox>
+                <VBox spacing="4.0">
+                    <Label styleClass="field-label" text="Type de demande"/>
+                    <ComboBox fx:id="filterType" prefWidth="220.0"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button onAction="#handleReset" styleClass="btn-ghost" text="Reinitialiser">
+                    <graphic><FontIcon iconLiteral="mdi2c-close-circle-outline"/></graphic>
+                </Button>
+            </HBox>
+        </VBox>
+
+        <HBox spacing="16.0">
+            <VBox spacing="12.0" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="500">
+                <Label styleClass="h3" text="Repartition par type de handicap"/>
+                <PieChart fx:id="handicapChart" legendSide="BOTTOM" prefHeight="320"/>
+            </VBox>
+            <VBox spacing="12.0" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="500">
+                <Label styleClass="h3" text="Demandes par mois"/>
+                <BarChart fx:id="monthChart" legendVisible="false" animated="false" prefHeight="320">
+                    <xAxis>
+                        <CategoryAxis fx:id="monthXAxis" label="Mois"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis fx:id="monthYAxis" label="Nombre" tickUnit="1" minorTickVisible="false"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>
+

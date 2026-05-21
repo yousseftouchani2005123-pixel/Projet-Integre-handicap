@@ -1,0 +1,49 @@
+# Maven build
+target/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# VS Code
+.vscode/
+
+# Claude Code
+.claude/
+
+# NetBeans
+nbproject/private/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+hs_err_pid*
+logs/
+
+# Pieces justificatives uploadees par les etudiants
+# (donnees personnelles — a ne pas partager)
+uploads/*
+!uploads/.gitkeep
+
+# Config locale (mot de passe BDD perso)
+src/main/resources/config.local.properties
+
+# Temporaires
+*.tmp
+*.bak
+*.swp
+*~

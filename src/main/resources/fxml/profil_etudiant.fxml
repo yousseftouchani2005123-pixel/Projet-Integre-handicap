@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.univ.gestiondemandes.controller.ProfilEtudiantController">
+
+    <VBox spacing="24.0" maxWidth="900">
+        <padding>
+            <Insets top="32.0" right="32.0" bottom="32.0" left="32.0"/>
+        </padding>
+
+        <Label styleClass="h1" text="Mon profil"/>
+
+        <VBox spacing="20.0" styleClass="card">
+
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+                <StackPane styleClass="login-icon-wrap">
+                    <FontIcon iconLiteral="mdi2a-account"/>
+                </StackPane>
+                <VBox spacing="2.0">
+                    <Label fx:id="nomLabel" styleClass="h2" text="Nom Prenom"/>
+                    <Label fx:id="emailLabel" styleClass="caption" text="email@uir.ac.ma"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="editButton" styleClass="btn-secondary"
+                        onAction="#handleToggleEdit" text="Modifier">
+                    <graphic><FontIcon iconLiteral="mdi2p-pencil-outline"/></graphic>
+                </Button>
+                <Button fx:id="cancelButton" styleClass="btn-ghost" managed="false" visible="false"
+                        onAction="#handleCancelEdit" text="Annuler"/>
+                <Button fx:id="saveButton" styleClass="btn-primary" managed="false" visible="false"
+                        onAction="#handleSaveProfile" text="Enregistrer">
+                    <graphic><FontIcon iconLiteral="mdi2c-content-save-outline"/></graphic>
+                </Button>
+            </HBox>
+
+            <Separator/>
+
+            <HBox spacing="32.0">
+                <VBox spacing="14.0" HBox.hgrow="ALWAYS">
+                    <VBox spacing="4.0">
+                        <Label styleClass="caption" text="Nom complet"/>
+                        <TextField fx:id="nomField" editable="false" styleClass="text-field"/>
+                    </VBox>
+                    <VBox spacing="4.0">
+                        <Label styleClass="caption" text="Numero etudiant"/>
+                        <TextField fx:id="numField" editable="false" styleClass="text-field"/>
+                    </VBox>
+                    <VBox spacing="4.0">
+                        <Label styleClass="caption" text="Type de handicap"/>
+                        <TextField fx:id="handicapField" editable="false" styleClass="text-field"/>
+                    </VBox>
+                </VBox>
+                <VBox spacing="14.0" HBox.hgrow="ALWAYS">
+                    <VBox spacing="4.0">
+                        <Label styleClass="caption" text="Email"/>
+                        <TextField fx:id="emailField" editable="false" styleClass="text-field"/>
+                    </VBox>
+                    <VBox spacing="4.0">
+                        <Label styleClass="caption" text="Filiere / Departement"/>
+                        <TextField fx:id="filiereField" editable="false" styleClass="text-field"/>
+                    </VBox>
+                    <VBox spacing="4.0">
+                        <Label styleClass="caption" text="Telephone"/>
+                        <TextField fx:id="telephoneField" editable="false" styleClass="text-field"/>
+                    </VBox>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="2.0">
+                <Label styleClass="caption" text="Date de creation du compte"/>
+                <Label fx:id="dateLabel" styleClass="body-text" text="-"/>
+            </VBox>
+
+            <Label fx:id="profileMsg" managed="false" visible="false" wrapText="true"/>
+        </VBox>
+
+        <VBox spacing="16.0" styleClass="card">
+            <Label styleClass="h3" text="Changer le mot de passe"/>
+            <Label styleClass="caption"
+                   text="Choisissez un mot de passe d'au moins 8 caracteres, avec 1 majuscule et 1 chiffre."
+                   wrapText="true"/>
+
+            <VBox spacing="6.0">
+                <Label styleClass="field-label" text="Ancien mot de passe"/>
+                <PasswordField fx:id="oldPasswordField" promptText="••••••••" styleClass="password-field"/>
+            </VBox>
+            <VBox spacing="6.0">
+                <Label styleClass="field-label" text="Nouveau mot de passe"/>
+                <PasswordField fx:id="newPasswordField"
+                               promptText="Min 8 caracteres, 1 majuscule, 1 chiffre"
+                               styleClass="password-field"/>
+            </VBox>
+            <VBox spacing="6.0">
+                <Label styleClass="field-label" text="Confirmation"/>
+                <PasswordField fx:id="confirmPasswordField" promptText="••••••••"
+                               styleClass="password-field"/>
+            </VBox>
+
+            <Label fx:id="passwordMsg" managed="false" visible="false" wrapText="true"/>
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button styleClass="btn-primary" onAction="#handleChangePassword" text="Changer le mot de passe">
+                    <graphic><FontIcon iconLiteral="mdi2l-lock-outline"/></graphic>
+                </Button>
+            </HBox>
+        </VBox>
+
+        <VBox spacing="14.0" styleClass="card">
+            <Label styleClass="h3" text="Zone dangereuse"/>
+            <Label styleClass="caption" wrapText="true"
+                   text="La suppression de votre compte est irreversible. Toutes vos demandes et reclamations seront supprimees definitivement."/>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button onAction="#handleDeleteAccount" styleClass="btn-danger" text="Supprimer mon compte">
+                    <graphic><FontIcon iconLiteral="mdi2t-trash-can-outline"/></graphic>
+                </Button>
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>
+

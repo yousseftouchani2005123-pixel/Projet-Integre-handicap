@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<VBox prefWidth="640.0" prefHeight="680.0" spacing="18.0" styleClass="card-elevated"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.univ.gestiondemandes.controller.CompteFormController">
+
+    <padding>
+        <Insets top="24.0" right="32.0" bottom="24.0" left="32.0"/>
+    </padding>
+
+    <Label fx:id="titleLabel" styleClass="h2" text="Creer un compte"/>
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="login-scroll" VBox.vgrow="ALWAYS">
+        <VBox spacing="14.0">
+
+            <VBox fx:id="roleBox" spacing="6.0">
+                <Label styleClass="field-label" text="Type de compte *"/>
+                <HBox spacing="12.0">
+                    <Button fx:id="btnRoleEtudiant" onAction="#handleRoleEtudiant"
+                            styleClass="tab-btn, active" text="Etudiant"/>
+                    <Button fx:id="btnRoleAdmin"    onAction="#handleRoleAdmin"
+                            styleClass="tab-btn"         text="Administrateur"/>
+                </HBox>
+            </VBox>
+
+            <Separator/>
+
+            <HBox spacing="14.0">
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <Label styleClass="field-label" text="Nom complet *"/>
+                    <TextField fx:id="nomField" promptText="Prenom Nom"/>
+                </VBox>
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <Label styleClass="field-label" text="Identifiant (login) *"/>
+                    <TextField fx:id="loginField" promptText="ex. y.alami"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="4.0">
+                <Label styleClass="field-label" text="Email *"/>
+                <TextField fx:id="emailField" promptText="prenom.nom@uir.ac.ma"/>
+            </VBox>
+
+            <VBox fx:id="etudiantBox" spacing="14.0">
+                <HBox spacing="14.0">
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label styleClass="field-label" text="Numero etudiant *"/>
+                        <TextField fx:id="numEtudiantField" promptText="E2024001"/>
+                    </VBox>
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label styleClass="field-label" text="Type de handicap *"/>
+                        <ComboBox fx:id="typeHandicapCombo" editable="true" maxWidth="Infinity"
+                                  promptText="Moteur / Visuel / Auditif / ..."/>
+                    </VBox>
+                </HBox>
+                <HBox spacing="14.0">
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label styleClass="field-label" text="Filiere / Departement"/>
+                        <TextField fx:id="filiereField" promptText="Informatique - Master 1"/>
+                    </VBox>
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label styleClass="field-label" text="Telephone"/>
+                        <TextField fx:id="telephoneField" promptText="+212 6 12 34 56 78"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <VBox fx:id="adminBox" spacing="4.0" visible="false" managed="false">
+                <Label styleClass="field-label" text="Poste *"/>
+                <TextField fx:id="posteField" promptText="ex. Responsable du service handicap"/>
+            </VBox>
+
+            <Separator/>
+
+            <Label fx:id="passwordHelpLabel" styleClass="caption" wrapText="true"
+                   text="Au moins 8 caracteres, dont 1 majuscule et 1 chiffre."/>
+
+            <HBox spacing="14.0">
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <Label styleClass="field-label" text="Mot de passe"/>
+                    <PasswordField fx:id="passwordField" promptText="••••••••"/>
+                </VBox>
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <Label styleClass="field-label" text="Confirmation"/>
+                    <PasswordField fx:id="passwordConfirmField" promptText="••••••••"/>
+                </VBox>
+            </HBox>
+
+            <CheckBox fx:id="actifCheck" text="Compte actif (peut se connecter immediatement)" selected="true"/>
+
+            <Label fx:id="errorLabel" managed="false" styleClass="alert-error"
+                   visible="false" wrapText="true"/>
+        </VBox>
+    </ScrollPane>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button onAction="#handleCancel" styleClass="btn-ghost" text="Annuler"/>
+        <Button fx:id="submitBtn" defaultButton="true" onAction="#handleSubmit"
+                styleClass="btn-primary" text="Creer le compte"/>
+    </HBox>
+</VBox>
+
